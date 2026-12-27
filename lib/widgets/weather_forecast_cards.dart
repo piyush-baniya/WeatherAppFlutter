@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class WeatherForecastCards extends StatelessWidget {
-  const new({super.key});
+  final Map<String, dynamic> forecastData;
+  const new({super.key, required this.forecastData});
 
   @override
   Widget build(BuildContext context) {
@@ -14,47 +16,24 @@ class WeatherForecastCards extends StatelessWidget {
               "Weather Forecast",
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 6),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  HourlyForecastItem(
-                    time: "3:00",
-                    icon: Icons.cloud,
-                    value: "301.7",
-                  ),
-
-                  HourlyForecastItem(
-                    time: "4:00",
-                    icon: Icons.cloud,
-                    value: "301.7",
-                  ),
-
-                  HourlyForecastItem(
-                    time: "5:00",
-                    icon: Icons.cloud,
-                    value: "301.7",
-                  ),
-
-                  HourlyForecastItem(
-                    time: "6:00",
-                    icon: Icons.cloud,
-                    value: "301.7",
-                  ),
-
-                  HourlyForecastItem(
-                    time: "7:00",
-                    icon: Icons.cloud,
-                    value: "301.7",
-                  ),
-
-                  HourlyForecastItem(
-                    time: "8:00",
-                    icon: Icons.cloud,
-                    value: "301.7",
-                  ),
-                ],
+            SizedBox(
+              height: 120,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: 6,
+                itemBuilder: (context, index) {
+                  final hourlyForecast = forecastData['list'][index + 1];
+                  final hourlyTime = DateTime.parse(hourlyForecast['dt_txt']);
+                  return HourlyForecastItem(
+                    time: DateFormat.j().format(hourlyTime),
+                    value: hourlyForecast['main']['temp'].toString(),
+                    icon:
+                        hourlyForecast['weather'][0]['main'] == 'Clouds' ||
+                            hourlyForecast['weather'][0]['main'] == 'Rain'
+                        ? Icons.cloud
+                        : Icons.sunny,
+                  );
+                },
               ),
             ),
           ],
@@ -88,11 +67,13 @@ class HourlyForecastItem extends StatelessWidget {
             Text(
               time,
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
             SizedBox(height: 8),
             Icon(icon, size: 32),
             SizedBox(height: 8),
-            Text(value),
+            Text("$value K"),
           ],
         ),
       ),

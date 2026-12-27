@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
 
 class AdditionalInformation extends StatelessWidget {
-  const new({super.key});
+  final String humidity;
+  final String pressure;
+  final String windSpeed;
+  const new({
+    super.key,
+    required this.humidity,
+    required this.pressure,
+    required this.windSpeed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,19 +28,19 @@ class AdditionalInformation extends StatelessWidget {
               AdditionalInfoCard(
                 icon: Icons.water_drop,
                 label: "Humidity",
-                value: "91",
+                value: humidity,
               ),
 
               AdditionalInfoCard(
                 icon: Icons.air,
                 label: "Wind Speed",
-                value: "7.5",
+                value: windSpeed,
               ),
 
               AdditionalInfoCard(
                 icon: Icons.beach_access,
                 label: "Pressure",
-                value: "1000",
+                value: pressure,
               ),
             ],
           ),

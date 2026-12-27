@@ -3,7 +3,9 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 class MainWeatherCard extends StatelessWidget {
-  const new({super.key});
+  final temp;
+  final weather;
+  const new({super.key, required this.temp, required this.weather});
 
   @override
   Widget build(BuildContext context) {
@@ -21,12 +23,17 @@ class MainWeatherCard extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    "300 K",
+                    "$temp K",
                     style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
                   ),
-                  Icon(Icons.cloud, size: 64),
+                  Icon(
+                    weather == 'Clouds' || weather == 'Rain'
+                        ? Icons.cloud
+                        : Icons.sunny,
+                    size: 64,
+                  ),
                   SizedBox(height: 16),
-                  Text("Rain", style: TextStyle(fontSize: 20)),
+                  Text(weather, style: TextStyle(fontSize: 20)),
                 ],
               ),
             ),
