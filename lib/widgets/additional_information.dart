@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 class AdditionalInformation extends StatelessWidget {
   const new({super.key});
@@ -18,9 +17,23 @@ class AdditionalInformation extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              AdditionalInfoCard(),
-              AdditionalInfoCard(),
-              AdditionalInfoCard(),
+              AdditionalInfoCard(
+                icon: Icons.water_drop,
+                label: "Humidity",
+                value: "91",
+              ),
+
+              AdditionalInfoCard(
+                icon: Icons.air,
+                label: "Wind Speed",
+                value: "7.5",
+              ),
+
+              AdditionalInfoCard(
+                icon: Icons.beach_access,
+                label: "Pressure",
+                value: "1000",
+              ),
             ],
           ),
         ),
@@ -30,7 +43,15 @@ class AdditionalInformation extends StatelessWidget {
 }
 
 class AdditionalInfoCard extends StatelessWidget {
-  const new({super.key});
+  final IconData icon;
+  final String label;
+  final String value;
+  const new({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -41,12 +62,12 @@ class AdditionalInfoCard extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(height: 8),
-            Icon(Icons.water_drop, size: 30),
+            Icon(icon, size: 30),
             SizedBox(height: 8),
-            Text("Humidity"),
+            Text(label),
             SizedBox(height: 8),
             Text(
-              "94",
+              value,
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8),

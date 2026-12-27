@@ -19,12 +19,41 @@ class WeatherForecastCards extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  HourlyForecastItem(),
-                  HourlyForecastItem(),
-                  HourlyForecastItem(),
-                  HourlyForecastItem(),
-                  HourlyForecastItem(),
-                  HourlyForecastItem(),
+                  HourlyForecastItem(
+                    time: "3:00",
+                    icon: Icons.cloud,
+                    value: "301.7",
+                  ),
+
+                  HourlyForecastItem(
+                    time: "4:00",
+                    icon: Icons.cloud,
+                    value: "301.7",
+                  ),
+
+                  HourlyForecastItem(
+                    time: "5:00",
+                    icon: Icons.cloud,
+                    value: "301.7",
+                  ),
+
+                  HourlyForecastItem(
+                    time: "6:00",
+                    icon: Icons.cloud,
+                    value: "301.7",
+                  ),
+
+                  HourlyForecastItem(
+                    time: "7:00",
+                    icon: Icons.cloud,
+                    value: "301.7",
+                  ),
+
+                  HourlyForecastItem(
+                    time: "8:00",
+                    icon: Icons.cloud,
+                    value: "301.7",
+                  ),
                 ],
               ),
             ),
@@ -36,7 +65,15 @@ class WeatherForecastCards extends StatelessWidget {
 }
 
 class HourlyForecastItem extends StatelessWidget {
-  const new({super.key});
+  final String time;
+  final IconData icon;
+  final String value;
+  const new({
+    super.key,
+    required this.time,
+    required this.icon,
+    required this.value,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -49,13 +86,13 @@ class HourlyForecastItem extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              "03:00",
+              time,
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8),
-            Icon(Icons.cloud, size: 32),
+            Icon(icon, size: 32),
             SizedBox(height: 8),
-            Text("301.17"),
+            Text(value),
           ],
         ),
       ),
